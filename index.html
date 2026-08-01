@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Asmita Jain — UX Designer designing experiences for digital products. Portfolio featuring enterprise product work." />
+  <meta name="author" content="Asmita Jain" />
+  <title>Asmita Jain — UX Designer</title>
+
+  <!-- Elegant serif typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Skip link for keyboard accessibility -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Minimal floating top bar -->
+  <header class="site-header" id="top">
+    <nav class="nav" aria-label="Primary">
+      <a class="nav__brand" href="#top">Asmita Jain</a>
+      <button
+        class="nav__toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="nav-menu"
+        aria-label="Open menu"
+      >
+        <span class="nav__toggle-bar" aria-hidden="true"></span>
+        <span class="nav__toggle-bar" aria-hidden="true"></span>
+      </button>
+      <ul class="nav__list" id="nav-menu">
+        <li><a href="#work">Work</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Hero: split editorial — oversized headline + portrait -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero__copy">
+        <p class="hero__eyebrow">UX Designer</p>
+        <h1 id="hero-heading" class="hero__title">Asmita Jain</h1>
+        <p class="hero__lede">
+          Designing experiences for digital products — calm, clear, and effortless to use.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#work">View selected work</a>
+          <a class="btn btn--ghost" href="#contact">Get in touch</a>
+        </div>
+      </div>
+
+      <div class="hero__portrait">
+        <img
+          class="hero__photo"
+          src="assets/images/portrait.png"
+          alt="Portrait of Asmita Jain"
+          width="800"
+          height="800"
+        />
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section about" id="about" aria-labelledby="about-heading">
+      <div class="section__intro reveal">
+        <p class="section__label">About</p>
+        <h2 id="about-heading" class="section__title">Stories before interfaces.</h2>
+      </div>
+
+      <div class="about__grid">
+        <div class="about__body reveal">
+          <p>
+            I'm a UX Designer who enjoys solving problems, exploring ideas, and using design and AI together to create experiences that feel simple and effortless for users.
+          </p>
+          <p>
+            I'm focused on enterprise products right now. Working on a vendor management system, and recently shipped an AQI mobile app and roadmap management tool.
+          </p>
+          <p>
+            I've designed products across different industries. Collaborated closely with clients and cross-functional teams from discovery to developer handoff.
+          </p>
+          <p class="about__aside">
+            When I'm not designing, you'll probably find me experimenting with new AI tools, at the gym, or analyzing the apps I use every day to understand what makes a great user experience.
+          </p>
+        </div>
+
+        <aside class="skills reveal" aria-labelledby="skills-heading">
+          <h3 id="skills-heading" class="skills__title">Skills</h3>
+          <ul class="skills__list">
+            <li>Interface Design</li>
+            <li>UX Research</li>
+            <li>Figma</li>
+            <li>AI Integration</li>
+            <li>Product Strategy</li>
+            <li>Design Systems</li>
+            <li>Accessibility</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Work / Case study -->
+    <section class="section work" id="work" aria-labelledby="work-heading">
+      <div class="section__intro reveal">
+        <p class="section__label">Selected work</p>
+        <h2 id="work-heading" class="section__title">Enterprise roadmap, redesigned.</h2>
+      </div>
+
+      <article class="case" aria-labelledby="case-title">
+        <header class="case__header reveal">
+          <p class="case__badge">Self-initiated concept redesign — my own take on an existing product, not client work.</p>
+          <h3 id="case-title" class="case__title">Ankura's Enterprise Roadmap Management Platform</h3>
+          <dl class="case__meta">
+            <div>
+              <dt>Context</dt>
+              <dd>Enterprise</dd>
+            </div>
+            <div>
+              <dt>Industry</dt>
+              <dd>Enterprise SaaS / Consulting</dd>
+            </div>
+            <div>
+              <dt>Duration</dt>
+              <dd>4 months</dd>
+            </div>
+            <div>
+              <dt>Tools</dt>
+              <dd>Figma</dd>
+            </div>
+          </dl>
+        </header>
+
+        <figure class="case__hero-image reveal">
+          <img
+            src="assets/images/cs1-hero-roadmap.png"
+            alt="Enterprise roadmap timeline view showing swimlanes, milestones, and quarterly planning for ATLS Grow and Execute."
+            width="1600"
+            height="900"
+            loading="eager"
+          />
+        </figure>
+
+        <div class="case__story">
+          <div class="case__block reveal">
+            <h4>The problem I saw</h4>
+            <p>
+              Ankura's consulting teams used the platform to manage deals, roadmaps, templates, permissions, and project execution. As the platform grew, workflows became fragmented, navigation became difficult, and users had to switch between multiple screens and pop-ups to complete simple tasks. This made the product harder to learn, slower to use, and difficult to scale.
+            </p>
+          </div>
+
+          <div class="case__block reveal">
+            <h4>My approach</h4>
+            <p>
+              I worked as a UX Designer on the project, collaborating with business analysts, product managers, developers, QA teams, and client stakeholders. I was responsible for understanding requirements, designing user flows, wireframes, high-fidelity UI, interactive prototypes, design specifications, and supporting developer handoff for multiple modules.
+            </p>
+          </div>
+
+          <div class="case__block reveal">
+            <h4>Process</h4>
+            <p>
+              I started by understanding the existing product, client requirements, and business workflows. I identified usability issues, simplified user journeys, improved the information architecture, redesigned complex workflows, created reusable design components, and validated designs through regular client reviews and developer discussions before implementation.
+            </p>
+          </div>
+
+          <div class="case__block case__block--accent reveal">
+            <h4>Key decisions</h4>
+            <p>
+              I decided to replace fragmented, modal-heavy workflows with clearer page-based layouts and a more structured information hierarchy. This reduced unnecessary navigation, improved visibility of important information, and made complex enterprise tasks easier to complete.
+            </p>
+          </div>
+
+          <div class="case__block reveal">
+            <h4>Expected impact &amp; validation</h4>
+            <p>
+              The redesigned modules improved consistency, simplified complex workflows, and created a more scalable user experience across the platform. The designs received positive feedback from both the client and internal teams and were successfully handed over for development.
+            </p>
+          </div>
+        </div>
+
+        <!-- Screens — large, rounded, high-contrast; separated by space (borderless) -->
+        <div class="case__screens" aria-label="Product screens">
+          <figure class="case__screen reveal">
+            <img
+              src="assets/images/cs1-1-clients.png"
+              alt="Clients management screen showing a searchable client table with status, domain, and engagement columns."
+              width="1600"
+              height="1000"
+              loading="lazy"
+            />
+            <figcaption>Clients</figcaption>
+          </figure>
+
+          <figure class="case__screen reveal">
+            <img
+              src="assets/images/cs1-2-edit-mode.png"
+              alt="Edit mode screen for engagement details in the roadmap management platform."
+              width="1600"
+              height="1000"
+              loading="lazy"
+            />
+            <figcaption>Edit mode</figcaption>
+          </figure>
+
+          <figure class="case__screen reveal">
+            <img
+              src="assets/images/cs1-3-engagement-details-roadmaps-tab.png"
+              alt="Engagement details view with the roadmaps tab selected."
+              width="1600"
+              height="1000"
+              loading="lazy"
+            />
+            <figcaption>Engagement details — roadmaps</figcaption>
+          </figure>
+
+          <figure class="case__screen reveal">
+            <img
+              src="assets/images/cs1-4-read-mode.png"
+              alt="Read mode view of engagement details with a structured information hierarchy."
+              width="1600"
+              height="1000"
+              loading="lazy"
+            />
+            <figcaption>Read mode</figcaption>
+          </figure>
+
+          <figure class="case__screen reveal">
+            <img
+              src="assets/images/cs1-5-roles-permissions.png"
+              alt="Roles and permissions management screen for the platform."
+              width="1600"
+              height="1000"
+              loading="lazy"
+            />
+            <figcaption>Roles &amp; permissions</figcaption>
+          </figure>
+
+          <figure class="case__screen reveal">
+            <img
+              src="assets/images/cs1-6-strategy-template.png"
+              alt="Strategy template screen used for structuring roadmap work."
+              width="1600"
+              height="1000"
+              loading="lazy"
+            />
+            <figcaption>Strategy template</figcaption>
+          </figure>
+
+          <figure class="case__screen reveal">
+            <img
+              src="assets/images/cs1-7-users-for-a-client.png"
+              alt="Users associated with a client, shown in a list with roles and actions."
+              width="1600"
+              height="1000"
+              loading="lazy"
+            />
+            <figcaption>Users for a client</figcaption>
+          </figure>
+        </div>
+      </article>
+    </section>
+
+    <!-- Contact -->
+    <section class="section contact" id="contact" aria-labelledby="contact-heading">
+      <div class="contact__inner reveal">
+        <p class="section__label">Contact</p>
+        <h2 id="contact-heading" class="section__title">Let's build something thoughtful.</h2>
+        <p class="contact__lede">
+          Open to conversations about enterprise product design, AI-assisted workflows, and collaboration from discovery through handoff.
+        </p>
+        <a class="btn btn--primary" href="mailto:asmitajain190197@gmail.com">
+          asmitajain190197@gmail.com
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year"></span> Asmita Jain</p>
+    <a href="#top">Back to top</a>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

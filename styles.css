@@ -1,0 +1,773 @@
+/* ==========================================================================
+   Asmita Jain — Portfolio
+   Design DNA: Editorial — calm, premium, thoughtful magazine feature
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Design tokens
+   Warm neutral ground + one muted ink accent. Soft radius, soft shadows.
+   -------------------------------------------------------------------------- */
+:root {
+  /* Warm off-white gradient stops */
+  --bg-warm-1: #f7f3ee;
+  --bg-warm-2: #efe9e1;
+  --bg-warm-3: #e8e1d7;
+
+  /* Ink accent (single muted accent) */
+  --ink: #2a3642;
+  --ink-soft: #3d4c5a;
+  --ink-muted: #5c6a78;
+
+  /* Text on warm ground */
+  --text: #2a2622;
+  --text-muted: #6b645c;
+  --text-faint: #9a9288;
+
+  /* Surfaces & placeholders */
+  --surface: #e4ddd3;
+  --surface-deep: #d8d0c4;
+  --line: rgba(42, 54, 66, 0.12);
+
+  /* Elevation — soft, diffuse */
+  --shadow-soft: 0 12px 40px rgba(42, 38, 34, 0.08);
+  --shadow-nav: 0 8px 28px rgba(42, 38, 34, 0.07);
+
+  /* Medium-soft radius */
+  --radius: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+
+  /* Typography — elegant serif */
+  --font-display: "Cormorant Garamond", "Palatino Linotype", Palatino, serif;
+  --font-body: "Source Serif 4", "Georgia", "Times New Roman", serif;
+
+  /* Balanced spacing scale */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+  --space-6: 6.5rem;
+  --space-7: 9rem;
+
+  /* Wide magazine margins */
+  --margin: clamp(1.25rem, 5vw, 4.5rem);
+  --content: min(72rem, 100% - (var(--margin) * 2));
+  --narrow: min(40rem, 100%);
+
+  /* Calm motion */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --duration: 700ms;
+}
+
+/* --------------------------------------------------------------------------
+   Base
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  font-size: clamp(1.05rem, 0.98rem + 0.3vw, 1.175rem);
+  font-weight: 400;
+  line-height: 1.7;
+  color: var(--text);
+  background:
+    radial-gradient(120% 80% at 10% -10%, rgba(255, 255, 255, 0.55), transparent 55%),
+    radial-gradient(90% 60% at 100% 0%, rgba(232, 225, 215, 0.9), transparent 50%),
+    linear-gradient(165deg, var(--bg-warm-1) 0%, var(--bg-warm-2) 48%, var(--bg-warm-3) 100%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--ink);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: color var(--duration) var(--ease), opacity var(--duration) var(--ease);
+}
+
+a:hover {
+  color: var(--ink-soft);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  margin: 0 0 0.6em;
+}
+
+p {
+  margin: 0 0 1.1em;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+figure {
+  margin: 0;
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: var(--margin);
+  top: -100%;
+  z-index: 1000;
+  padding: 0.75rem 1.1rem;
+  background: var(--ink);
+  color: var(--bg-warm-1);
+  text-decoration: none;
+  border-radius: var(--radius);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* --------------------------------------------------------------------------
+   Floating navigation — minimal
+   -------------------------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 1rem var(--margin) 0;
+  pointer-events: none;
+}
+
+.nav {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: var(--content);
+  margin: 0 auto;
+  padding: 0.7rem 1.15rem;
+  background: rgba(247, 243, 238, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 999px;
+  box-shadow: var(--shadow-nav);
+  transition: box-shadow var(--duration) var(--ease), background var(--duration) var(--ease);
+}
+
+.nav.is-scrolled {
+  background: rgba(247, 243, 238, 0.92);
+  box-shadow: 0 10px 32px rgba(42, 38, 34, 0.1);
+}
+
+.nav__brand {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+
+.nav__brand:hover {
+  color: var(--ink);
+}
+
+.nav__list {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem 1.5rem;
+}
+
+.nav__list a {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.nav__list a:hover,
+.nav__list a[aria-current="true"] {
+  color: var(--ink);
+}
+
+.nav__toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.nav__toggle-bar {
+  display: block;
+  width: 1.15rem;
+  height: 1.5px;
+  margin-inline: auto;
+  background: var(--ink);
+  border-radius: 2px;
+  transition: transform var(--duration) var(--ease), opacity var(--duration) var(--ease);
+}
+
+.nav.is-open .nav__toggle-bar:first-child {
+  transform: translateY(3.25px) rotate(40deg);
+}
+
+.nav.is-open .nav__toggle-bar:last-child {
+  transform: translateY(-3.25px) rotate(-40deg);
+}
+
+/* --------------------------------------------------------------------------
+   Buttons
+   -------------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.4rem;
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  transition:
+    background var(--duration) var(--ease),
+    color var(--duration) var(--ease),
+    border-color var(--duration) var(--ease),
+    transform var(--duration) var(--ease);
+}
+
+.btn--primary {
+  background: var(--ink);
+  color: var(--bg-warm-1);
+}
+
+.btn--primary:hover {
+  background: var(--ink-soft);
+  color: var(--bg-warm-1);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+.btn--ghost:hover {
+  border-color: var(--ink-muted);
+  color: var(--ink);
+}
+
+/* --------------------------------------------------------------------------
+   Placeholders — soft rounded warm-neutral editorial slots
+   -------------------------------------------------------------------------- */
+.placeholder {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 18rem;
+  background:
+    linear-gradient(145deg, var(--surface) 0%, var(--surface-deep) 100%);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-soft);
+}
+
+.placeholder--portrait {
+  aspect-ratio: 4 / 5;
+  min-height: 0;
+}
+
+.placeholder__label {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-style: italic;
+  color: var(--text-faint);
+  letter-spacing: 0.02em;
+}
+
+/* --------------------------------------------------------------------------
+   Hero — split editorial: oversized headline + portrait
+   -------------------------------------------------------------------------- */
+.hero {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: end;
+  max-width: var(--content);
+  margin: 0 auto;
+  padding: clamp(3.5rem, 10vh, 7rem) var(--margin) var(--space-6);
+}
+
+.hero__eyebrow {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-style: italic;
+  color: var(--ink-muted);
+}
+
+.hero__title {
+  margin: 0 0 1rem;
+  font-size: clamp(3.4rem, 2.2rem + 6vw, 7rem);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.hero__lede {
+  max-width: 28rem;
+  margin: 0 0 2rem;
+  font-size: clamp(1.1rem, 1rem + 0.35vw, 1.3rem);
+  color: var(--text-muted);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+}
+
+.hero__portrait {
+  justify-self: end;
+  width: min(100%, 26rem);
+}
+
+.hero__photo {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-soft);
+  filter: contrast(1.04);
+  animation: soft-rise 1.1s var(--ease) both;
+}
+
+.hero__copy {
+  animation: soft-rise 1s var(--ease) 0.08s both;
+}
+
+@keyframes soft-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Sections — asymmetric magazine rhythm, wide margins
+   -------------------------------------------------------------------------- */
+.section {
+  max-width: var(--content);
+  margin: 0 auto;
+  padding: var(--space-5) var(--margin);
+}
+
+.section__intro {
+  max-width: 36rem;
+  margin-bottom: var(--space-4);
+}
+
+.section__label {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-style: italic;
+  color: var(--ink-muted);
+}
+
+.section__title {
+  margin: 0;
+  font-size: clamp(2.2rem, 1.6rem + 2.2vw, 3.4rem);
+  font-weight: 500;
+}
+
+/* --------------------------------------------------------------------------
+   About — asymmetric grid
+   -------------------------------------------------------------------------- */
+.about__grid {
+  display: grid;
+  grid-template-columns: 1.4fr 0.75fr;
+  gap: clamp(2.5rem, 6vw, 5.5rem);
+  align-items: start;
+}
+
+.about__body {
+  max-width: 38rem;
+}
+
+.about__body p {
+  color: var(--text);
+}
+
+.about__aside {
+  margin-top: 1.75rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--line);
+  color: var(--text-muted);
+  font-style: italic;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  line-height: 1.55;
+}
+
+.skills {
+  position: sticky;
+  top: 6rem;
+  padding-top: 0.25rem;
+}
+
+.skills__title {
+  margin: 0 0 1.25rem;
+  font-size: 1.35rem;
+  color: var(--ink-muted);
+}
+
+.skills__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.skills__list li {
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 1.05rem;
+  color: var(--text);
+}
+
+.skills__list li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Case study — magazine feature, borderless (space as separation)
+   -------------------------------------------------------------------------- */
+.case__header {
+  max-width: 44rem;
+  margin-bottom: var(--space-4);
+}
+
+.case__badge {
+  display: inline-block;
+  margin: 0 0 1.25rem;
+  max-width: 36rem;
+  padding: 0.65rem 0;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--ink-muted);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.case__title {
+  margin: 0 0 1.5rem;
+  font-size: clamp(1.85rem, 1.4rem + 1.6vw, 2.75rem);
+}
+
+.case__meta {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem 1.5rem;
+  margin: 0;
+}
+
+.case__meta div {
+  min-width: 0;
+}
+
+.case__meta dt {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-style: italic;
+  color: var(--text-faint);
+}
+
+.case__meta dd {
+  margin: 0;
+  font-size: 0.98rem;
+  color: var(--text);
+}
+
+.case__hero-image {
+  margin-bottom: var(--space-5);
+}
+
+.case__hero-image img,
+.case__screen img {
+  width: 100%;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  /* Large, rounded, high-contrast treatment */
+  filter: contrast(1.04);
+}
+
+.case__story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4) clamp(2rem, 5vw, 4rem);
+  margin-bottom: var(--space-5);
+}
+
+.case__block h4 {
+  margin: 0 0 0.75rem;
+  font-size: 1.45rem;
+  color: var(--ink);
+}
+
+.case__block p {
+  color: var(--text-muted);
+}
+
+.case__block--accent {
+  grid-column: 1 / -1;
+  max-width: 40rem;
+  margin-top: 0.5rem;
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.case__block--accent h4 {
+  font-size: 1.7rem;
+}
+
+.case__block--accent p {
+  font-size: 1.12rem;
+  color: var(--text);
+}
+
+/* Screens — asymmetric magazine placement, separated by space */
+.case__screens {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 4vw, 3.5rem);
+}
+
+.case__screen:nth-child(3n + 1) {
+  grid-column: 1 / -1;
+}
+
+.case__screen figcaption {
+  margin-top: 0.85rem;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-style: italic;
+  color: var(--text-faint);
+}
+
+/* --------------------------------------------------------------------------
+   Contact
+   -------------------------------------------------------------------------- */
+.contact {
+  padding-bottom: var(--space-6);
+}
+
+.contact__inner {
+  max-width: 34rem;
+}
+
+.contact__lede {
+  margin: 1.25rem 0 2rem;
+  color: var(--text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Footer
+   -------------------------------------------------------------------------- */
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: var(--content);
+  margin: 0 auto;
+  padding: var(--space-3) var(--margin) var(--space-4);
+  border-top: 1px solid var(--line);
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.site-footer a {
+  text-decoration: none;
+  color: var(--ink-muted);
+}
+
+.site-footer a:hover {
+  color: var(--ink);
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Calm reveal motion
+   -------------------------------------------------------------------------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity var(--duration) var(--ease),
+    transform var(--duration) var(--ease);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive — mobile-first refinements
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    align-items: start;
+    padding-top: 2.5rem;
+    padding-bottom: var(--space-5);
+  }
+
+  .hero__portrait {
+    justify-self: stretch;
+    width: min(100%, 22rem);
+    order: -1;
+  }
+
+  .about__grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  .skills {
+    position: static;
+  }
+
+  .case__meta {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .case__story {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+
+  .case__screens {
+    grid-template-columns: 1fr;
+  }
+
+  .case__screen:nth-child(3n + 1) {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 680px) {
+  .nav {
+    position: relative;
+    border-radius: var(--radius-lg);
+    flex-wrap: wrap;
+  }
+
+  .nav__toggle {
+    display: flex;
+  }
+
+  .nav__list {
+    display: none;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    padding: 0.5rem 0.35rem 0.65rem;
+    gap: 0.85rem;
+  }
+
+  .nav.is-open .nav__list {
+    display: flex;
+  }
+
+  .case__meta {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}
+
+/* Reduced motion — Design DNA: calm; honour user preference */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
